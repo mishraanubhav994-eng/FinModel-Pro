@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #FBF9F6;
+    --bg-card: #FFFFFF;
+    --border-subtle: #EAE6DD;
+    --border-accent: #C7BCAB;
+    --brand-forest-dark: #13251F;
+    --brand-forest: #26493E;
+    --brand-forest-light: #52947F;
+    --brand-sand: #AEA18E;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: #1C1915;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F5F2EC;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C7BCAB;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8F826F;
+  }
+}
+
+@layer components {
+  /* Financial Table Cell Formats */
+  .fin-table-header {
+    @apply px-3 py-2 text-xs font-semibold text-sand-800 uppercase tracking-wider bg-sand-100 border-b border-sand-200;
+  }
+
+  .fin-table-cell {
+    @apply px-3 py-2 text-xs text-sand-900 border-b border-sand-200/60 font-mono tabular-nums;
+  }
+
+  .fin-input {
+    @apply w-full rounded-md border border-sand-300 bg-white px-3 py-2 text-sm text-sand-900 placeholder-sand-400 focus:border-forest-600 focus:outline-none focus:ring-1 focus:ring-forest-600 transition-colors;
+  }
+
+  .fin-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-forest-900 px-4 py-2 text-sm font-medium text-sand-50 shadow-sm hover:bg-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .fin-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-sand-300 bg-sand-50/80 px-4 py-2 text-sm font-medium text-sand-800 hover:bg-sand-100 hover:text-forest-950 focus:outline-none focus:ring-2 focus:ring-forest-600 focus:ring-offset-2 transition-all disabled:opacity-50;
+  }
+}
